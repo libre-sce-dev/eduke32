@@ -40,11 +40,41 @@ jobs:
         env:
           LIBRE_SCE_SDK: /opt/libre-sce-sdk
 
+      # Both download their pack, and make an add-on content pkg. Only for releases,
+      # as the packs are big.
+      - name: Build High Resolution Pack
+        if: startsWith(github.ref, 'refs/tags/')
+        run: ./build-hdpack.sh ${{ matrix.console }}
+        env:
+          LIBRE_SCE_SDK: /opt/libre-sce-sdk
+
+      - name: Build soundtrack
+        if: startsWith(github.ref, 'refs/tags/')
+        run: ./build-soundtrack.sh ${{ matrix.console }}
+        env:
+          LIBRE_SCE_SDK: /opt/libre-sce-sdk
+
       - name: Upload Homebrew
         uses: actions/upload-artifact@v4
         with:
           name: eduke32-${{ matrix.console }}
           path: eduke32-${{ matrix.console }}.pkg
+          if-no-files-found: error
+
+      - name: Upload High Resolution Pack
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: hdpack-${{ matrix.console }}
+          path: hdpack-${{ matrix.console }}.pkg
+          if-no-files-found: error
+
+      - name: Upload soundtrack
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: soundtrack-${{ matrix.console }}
+          path: soundtrack-${{ matrix.console }}.pkg
           if-no-files-found: error
 
   release:
