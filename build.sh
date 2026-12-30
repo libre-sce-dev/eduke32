@@ -126,8 +126,9 @@ unzip -q -d "${TEMPDIR}" "${TEMPDIR}/shareware.zip" DN3DSW13.SHR || exit 1
 unzip -qCLL -d "${APP0}/shareware" "${TEMPDIR}/DN3DSW13.SHR" \
       DUKE3D.GRP DUKE.RTS LICENSE.TXT || exit 1
 
-# The package's image, and its param.sfo (PS4) or param.json (PS5)
-cp "${ASSETDIR}/icon0.png" "${APP0}/sce_sys/" || exit 1
+# The package's images, and its param.sfo (PS4) or param.json (PS5)
+cp "${ASSETDIR}/icon0.png" "${ASSETDIR}/pic0.png" "${ASSETDIR}/pic1.png" \
+   "${APP0}/sce_sys/" || exit 1
 
 cd "${APP0}" || exit 1
 if [[ "${CONSOLE}" == "ps4" ]]; then
@@ -145,6 +146,10 @@ if [[ "${CONSOLE}" == "ps4" ]]; then
     "${MKGP4}" -c "${CONTENT_ID}" -o eduke32.gp4 . || exit 1
     "${MKPKG}" -o "${SCRIPT_DIR}/eduke32-ps4.pkg" eduke32.gp4 || exit 1
 else
+    # The PS5 only shows these pictures as DDS
+    for PIC in pic0 pic1; do
+        "${MKDDS}" "${ASSETDIR}/${PIC}.png" "${APP0}/sce_sys/${PIC}.dds" || exit 1
+    done
     "${MKPARAM}" -i applicationCategoryType=0 \
                  -s applicationDrmType=standard \
                  -s contentId="${CONTENT_ID}" \
