@@ -128,6 +128,38 @@ copy_config(const char *src, const char *dst) {
 }
 
 
+/**
+ * Remove the last line of the texture cache's index if it is incomplete, as it is
+ * after the game was closed from the home screen. EDuke32 can crash on it.
+ **/
+static void
+repair_index(const char *path) {
+  char buf[4096];
+  off_t size = 0;
+  off_t end = 0;
+  size_t len;
+  FILE *fp;
+
+  if(!(fp=fopen(path, "rb"))) {
+    return;
+  }
+
+  while((len=fread(buf, 1, sizeof(buf), fp)) > 0) {
+    for(size_t i=0; i<len; i++) {
+      if(buf[i] == '\n') {
+        end = size + i + 1;
+      }
+    }
+    size += len;
+  }
+  fclose(fp);
+
+  if(end != size) {
+    truncate(path, end);
+  }
+}
+
+
 extern "C" int
 SDL_main(int argc, char **argv) {
   static mount_point_t dirs[MAX_ADDCONT];
@@ -163,6 +195,9 @@ SDL_main(int argc, char **argv) {
 
     snprintf(path, sizeof(path), "%s/eduke32/eduke32.cfg", config);
     copy_config("/app0/eduke32.cfg", path);
+
+    snprintf(path, sizeof(path), "%s/eduke32/texturecache.index", config);
+    repair_index(path);
   }
 
   /* The music is made in a thread of SDL, which needs a big stack too */

@@ -15,9 +15,10 @@ TITLE_ID="EDUK00001"
 CONTENT_ID="IV0000-${TITLE_ID}_00-EDUKE32000000000"
 # PS4: 0x2 | 0x10000 (7 CPU mode) | 0x800000 (PS4 Pro mode)
 ATTRIBUTE=8454146
-# The download data, /download0 (MiB): the config, the savegames, the texture
-# cache and Mesa's shader cache
-DOWNLOAD_DATA_SIZE=512
+# The download data, /download0 (MiB): the config, the savegames, Mesa's shader
+# cache and the texture cache, which takes hundreds of MiB with the High
+# Resolution Pack
+DOWNLOAD_DATA_SIZE=1024
 ASSETDIR="${SCRIPT_DIR}/sce_sys"
 
 # The console: the first argument, ps4 or ps5

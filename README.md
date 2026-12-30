@@ -28,6 +28,24 @@ with its name in lowercase, and run:
 Use `ps5` for the PS5. To add more files, such as `duke.rts`, list them in
 `fullgame.gp4` or `fullgame.gp5`.
 
+## High resolution pack and soundtrack
+Two more packages can be installed as add-on content, with the shareware or with
+the full game:
+
+| Add-on               | Script                | Download |
+|----------------------|-----------------------|----------|
+| High Resolution Pack | `build-hdpack.sh`     | 890 MiB  |
+| SC-55 soundtrack     | `build-soundtrack.sh` | 150 MiB  |
+
+```sh
+./build-hdpack.sh ps4
+./build-soundtrack.sh ps4
+```
+Each script downloads its pack to `data/`, and makes a pkg next to it. The High
+Resolution Pack is set up for the Polymost renderer. The first time that a level is
+loaded with it takes a lot longer, as its textures are compressed and cached.
+
+## Files
 The config, the savegames and the log are in the title's download data,
 `/download0/.config/eduke32/` in the game's sandbox. The game looks for game data
 there too. The shareware is not used if there is a `duke3d.grp` in that folder or in
