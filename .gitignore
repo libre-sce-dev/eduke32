@@ -1,0 +1,4 @@
+*.pkg
+/data/
+/sce_sys/*.sfo
+/sce_sys/*.json
