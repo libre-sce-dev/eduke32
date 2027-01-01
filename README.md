@@ -4,7 +4,7 @@ jailbroken PS4s and PS5s.
 
 ## Building
 With Clang, LLD and LLVM 21, and the LibreSCE SDK and its libraries, which are in
-the [releases of pacbrew](https://github.com/libre-sce-dev/pacbrew/releases):
+[packages-sdk](https://github.com/LibreSCE/packages-sdk#installing):
 ```sh
 export LIBRE_SCE_SDK=/opt/libre-sce-sdk
 ./build.sh ps4
